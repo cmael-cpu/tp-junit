@@ -1,8 +1,10 @@
 package ticketmachine;
 
 /**
- * TicketMachine models a naive ticket machine that issues flat-fare tickets. The price of a ticket is specified via the
- * constructor. It is a naive machine in the sense that it trusts its users to insert enough money before trying to print a
+ * TicketMachine models a naive ticket machine that issues flat-fare tickets.
+ * The price of a ticket is specified via the
+ * constructor. It is a naive machine in the sense that it trusts its users to
+ * insert enough money before trying to print a
  * ticket. It also assumes that users enter sensible amounts.
  *
  * @author David J. Barnes and Michael Kolling
@@ -62,8 +64,11 @@ public class TicketMachine {
 	 * @param amount the amount inserted, in cents (positive)
 	 * @throws IllegalArgumentException if amount is not positive
 	 */
-	public void insertMoney(int amount) {
-		balance = balance + amount;
+	public void insertMoney(int amount) throws IllegalArgumentException{
+		if (amount <= 0) {
+			throw new IllegalArgumentException("Le montant inséré doit être strictement positif");
+		}
+		this.balance = this.balance + amount;
 	}
 
 	/**
@@ -72,23 +77,28 @@ public class TicketMachine {
 	 * @return the balance
 	 */
 	public int refund() {
-		System.out.println("Je vous rends : " + balance + " centimes");
-		return balance;
+		int balanceAvant = this.balance;
+		System.out.println("Je vous rends : " + this.balance + " centimes");
+		this.balance = 0;
+		return balanceAvant;
 	}
 
 	/**
-	 * Print a ticket. Update the total collected and reduce the balance 
+	 * Print a ticket. Update the total collected and reduce the balance
 	 *
 	 * @return vrai si le ticket a été imprimé, faux sinon
 	 */
 	public boolean printTicket() {
 		// Simulate the printing of a ticket.
+		if (this.balance < price) return false;
 		System.out.println("##################");
 		System.out.println("# The BlueJ Line");
 		System.out.println("# Ticket");
 		System.out.println("# " + price + " cents.");
 		System.out.println("##################");
 		System.out.println();
+		this.balance -= price;
+		this.total += price;
 		return true;
 	}
 }
